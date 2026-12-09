@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Бегущий список</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Шапка с заголовком и профилем -->
+        <div class="header-row">
+            <h1>Бегущий список</h1>
+
+            <!-- Блок профиля пользователя -->
+            <div class="user-profile" id="userProfile" style="display: none;">
+                <div class="user-avatar" id="userAvatar">Y</div>
+                <span class="user-name" id="userName">Пользователь</span>
+                <button id="logoutBtn" class="logout-btn" title="Выйти">✕</button>
+            </div>
+        </div>
+
+        <!-- Шапка с днями недели -->
+        <div class="week-header">
+            <div>П</div>
+            <div>В</div>
+            <div>С</div>
+            <div>Ч</div>
+            <div>П</div>
+            <div>С</div>
+            <div>В</div>
+        </div>
+
+        <!-- Сюда JS будет добавлять новые строки -->
+        <div class="board-grid" id="boardGrid">
+            <!-- Задачи будут генерироваться скриптом -->
+        </div>
+
+        <!-- Кнопка добавления -->
+        <button id="addBtn" class="add-btn">+ Добавить задачу</button>
+    </div>
+
+    <!-- Панель выбора состояния (ТОЛЬКО ОДИН РАЗ!) -->
+    <div id="contextMenu" class="context-menu">
+        <div class="menu-item" data-state="empty" title="Пустой"></div>
+        <div class="menu-item" data-state="planned" title="Выделенный"></div>
+        <div class="menu-item" data-state="progress" title="В процессе"></div>
+        <div class="menu-item" data-state="done" title="Выполнено"></div>
+        <div class="menu-item" data-state="moved" title="Перенесено"></div>
+        <div class="menu-item" data-state="cancelled" title="Отменено"></div>
+    </div>
+
+    <!-- Скрытое меню действий с задачей -->
+    <div id="taskMenu" class="task-menu">
+        <div class="task-menu-item" data-action="duplicate">
+            <span class="icon">⧉</span> Дублировать задачу
+        </div>
+        <div class="task-menu-item" data-action="clear">
+            <span class="icon">⌫</span> Очистить неделю
+        </div>
+        <div class="task-menu-item delete" data-action="delete">
+            <span class="icon">✕</span> Удалить задачу
+        </div>
+    </div>
+
+    <!-- Модальное окно входа -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Вход в систему</h2>
+            <p>Введите ваш логин и пароль</p>
+
+            <input type="text" id="loginUsername" placeholder="Логин (например: yarik)" autocomplete="off">
+            <input type="password" id="loginPassword" placeholder="Пароль (например: 123)">
+
+            <button id="loginBtn" class="login-btn">Войти</button>
+            <div id="loginError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

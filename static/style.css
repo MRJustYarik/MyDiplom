@@ -1,0 +1,493 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+.app {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* === Шапка дней недели === */
+.week-header {
+    display: grid;
+    grid-template-columns: repeat(7, 32px);
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-left: 16px;
+}
+
+.week-header div {
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #888;
+}
+
+/* === Главная сетка === */
+.board-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 10px;
+    column-gap: 20px;
+}
+
+/* === Белая карточка для квадратиков === */
+.week-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    padding: 6px 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    height: 44px;
+    box-sizing: border-box;
+}
+
+/* === Сами квадратики (Базовые стили) === */
+.cell,
+.menu-item {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #e2e7f0;
+    border: 1px solid #d0d8e8;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    /* ИСПОЛЬЗУЕМ GRID ДЛЯ ИДЕАЛЬНОГО ЦЕНТРИРОВАНИЯ */
+    display: grid;
+    place-items: center;
+
+    font-weight: 900;
+    font-size: 20px;
+    line-height: 1;
+    user-select: none;
+    box-sizing: border-box;
+
+    /* Чтобы псевдоэлемент позиционировался относительно квадратика */
+    position: relative;
+}
+
+.cell:hover,
+.menu-item:hover {
+    transform: scale(1.05);
+}
+
+/* === Состояния квадратиков на доске === */
+
+.cell[data-state="planned"] {
+    background: #d0e1ff;
+    border-color: #4a7dff;
+}
+
+.cell[data-state="progress"] {
+    background: linear-gradient(135deg, #d0e1ff 50%, #4a7dff 50%);
+    border-color: #4a7dff;
+}
+
+.cell[data-state="done"] {
+    background: #4a7dff;
+    border-color: #3763d6;
+}
+
+.cell[data-state="moved"] {
+    background: #ffe4b5;
+    border-color: #ffb300;
+    color: #d48a00;
+}
+
+.cell[data-state="cancelled"] {
+    background: #f0f0f0;
+    border-color: #ccc;
+    color: #888;
+}
+
+/* Универсальные символы для доски и меню */
+.cell[data-state="done"]::after,
+.menu-item[data-state="done"]::after {
+    content: "✓";
+    color: #fff;
+    position: absolute;
+    /* Жестко фиксируем в центре */
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    /* -45% чтобы компенсировать спуск шрифта */
+}
+
+.cell[data-state="moved"]::after,
+.menu-item[data-state="moved"]::after {
+    content: "→";
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+}
+
+.cell[data-state="cancelled"]::after,
+.menu-item[data-state="cancelled"]::after {
+    content: "×";
+    font-size: 22px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+}
+
+/* === Задача === */
+.task-item {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: #333;
+    background: #fff;
+    padding: 0 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    outline: none;
+    cursor: text;
+}
+
+.task-item:focus {
+    box-shadow: 0 0 0 2px #4a7dff;
+}
+
+/* === Кнопка добавления === */
+.add-btn {
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 10px 24px;
+    background: #4a7dff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: background 0.2s;
+}
+
+.add-btn:hover {
+    background: #3763d6;
+}
+
+/* === Контекстное меню === */
+.context-menu {
+    position: absolute;
+    display: none;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    padding: 8px;
+    gap: 8px;
+    z-index: 1000;
+    border: 1px solid #eee;
+}
+
+.context-menu.show {
+    display: flex;
+}
+
+/* Цвета для меню (идентичны ячейкам) */
+.menu-item[data-state="planned"] {
+    background: #d0e1ff;
+    border-color: #4a7dff;
+}
+
+.menu-item[data-state="progress"] {
+    background: linear-gradient(135deg, #d0e1ff 50%, #4a7dff 50%);
+    border-color: #4a7dff;
+}
+
+.menu-item[data-state="done"] {
+    background: #4a7dff;
+    border-color: #3763d6;
+}
+
+.menu-item[data-state="moved"] {
+    background: #ffe4b5;
+    border-color: #ffb300;
+    color: #d48a00;
+}
+
+.menu-item[data-state="cancelled"] {
+    background: #f0f0f0;
+    border-color: #ccc;
+    color: #888;
+}
+
+/* ... ваши предыдущие стили (body, app, h1, week-header, board-grid, week-card, cell, menu-item и т.д.) ... */
+
+/* === Задача === */
+.task-item {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Текст слева, меню справа */
+    font-size: 15px;
+    color: #333;
+    background: #fff;
+    padding: 0 8px 0 16px;
+    /* Уменьшили правый отступ для кнопки */
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    cursor: text;
+}
+
+.task-item:focus {
+    box-shadow: 0 0 0 2px #4a7dff;
+}
+
+/* Кнопка с тремя точками */
+.task-options-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    font-size: 20px;
+    font-weight: bold;
+    transition: background 0.2s;
+    margin-left: 10px;
+}
+
+.task-options-btn:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* Скрытое меню действий */
+.task-menu {
+    position: absolute;
+    display: none;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    padding: 6px;
+    z-index: 1000;
+    border: 1px solid #eee;
+    min-width: 180px;
+    flex-direction: column;
+}
+
+.task-menu.show {
+    display: flex;
+}
+
+.task-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.task-menu-item:hover {
+    background: #f0f4ff;
+}
+
+.task-menu-item .icon {
+    font-size: 16px;
+}
+
+/* Стили для красной кнопки удаления */
+.task-menu-item.delete {
+    color: #e53935;
+    border-top: 1px solid #eee;
+    /* Отделяем линией */
+    margin-top: 4px;
+    padding-top: 10px;
+}
+
+.task-menu-item.delete:hover {
+    background: #ffebee;
+}
+
+/* === Модальное окно входа === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    /* Затемнение фона */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 320px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.modal-content p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.modal-content input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.modal-content input:focus {
+    border-color: #4a7dff;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #4a7dff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-btn:hover {
+    background: #3763d6;
+}
+
+.error-msg {
+    color: #e53935;
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Шапка с заголовком и кнопкой */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-row h1 {
+    margin-bottom: 0;
+    /* Убираем отступ у h1, так как он теперь во flex */
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background: #fff;
+    color: #e53935;
+    border: 1px solid #e53935;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background: #ffebee;
+}
+
+/* === Профиль пользователя === */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 6px 12px 6px 6px;
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background: #4a7dff;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.logout-btn {
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 14px;
+    /* Чуть уменьшили шрифт, чтобы влезал в круг */
+    cursor: pointer;
+
+    /* Жестко задаем размеры */
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    /* Убираем внутренние отступы */
+    box-sizing: border-box;
+
+    /* Центрируем крестик */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Делаем идеальный круг */
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background: #ffebee;
+    color: #e53935;
+}
